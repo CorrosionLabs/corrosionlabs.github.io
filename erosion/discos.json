@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "ejecuta",
+    "title": "Ejecuta",
+    "artist": "Sacro Servo",
+    "cover": "erosion/img/ejecuta.jpg",
+    "format": "Álbum",
+    "genre": "Industrial",
+    "year": "2026",
+    "details": "",
+    "description": [
+      "Primer trabajo de estudio de Sacro Servo, entre dark industrial, pulsos mecánicos y estética cyberpunk."
+    ],
+    "listenUrl": "https://archive.org/details/sacro-servo-01.-ejecuta",
+    "artistUrl": "erosion/artistas/sacro-servo.html",
+    "artistLogo": "erosion/img/sacro-servo-symbol.png"
+  },
+  {
+    "slug": "ingravidad",
+    "title": "ingravidad",
+    "artist": "Zero Sala",
+    "cover": "erosion/img/ingravidad.jpg",
+    "format": "Álbum",
+    "genre": "Ambient / Drone",
+    "year": "2026",
+    "details": "",
+    "description": [
+      "Primer registro de Zero Sala: una masa sonora sostenida de capas, resonancias y deriva, donde el sonido se convierte en presencia."
+    ],
+    "listenUrl": "https://archive.org/details/zero-sala.-ingravedad_202603",
+    "artistUrl": "erosion/artistas/zero-sala.html",
+    "artistLogo": "erosion/img/zero-sala-logo.png"
+  },
+  {
+    "slug": "respiracion-forzada",
+    "title": "Respiración Forzada",
+    "artist": "Corpus Submissum",
+    "cover": "erosion/img/respiracion-forzada.jpg",
+    "format": "Álbum",
+    "genre": "Industrial",
+    "year": "2026",
+    "details": "",
+    "description": [
+      "Un registro instrumental de materia industrial, pulsos, respiraciones y resonancias profundas, construido a partir de repetición y desgaste."
+    ],
+    "listenUrl": "https://archive.org/details/libreto_202604",
+    "artistUrl": "erosion/artistas/corpus-submissum.html",
+    "artistLogo": "erosion/img/corpus-submissum-logo.png"
+  }
+]

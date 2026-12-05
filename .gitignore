@@ -5,5 +5,9 @@ herramientas_internas/*.zip
 herramientas_internas/
 .vscode
 estructura.txt
-Generar arbol de archivos.bat
 docs/
+admin/
+TEMP/
+estructura*.txt
+Generar arbol de archivos.bat
+LIMPIEZA_EROSION.txt

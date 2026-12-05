@@ -19,12 +19,12 @@
   <meta property="og:url" content="https://corrosionlabs.github.io/pages/hub.html">
   <meta property="og:title" content="HUB - CORROSION LABS">
   <meta property="og:description" content="Acceso central a todas las páginas internas y salidas externas de Corrosion Labs.">
-  <meta property="og:image" content="https://corrosionlabs.github.io/img/site/backgrounds/005.jpg">
+  <meta property="og:image" content="https://corrosionlabs.github.io/img/branding/corrosion_labs_logo.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="HUB - CORROSION LABS">
   <meta name="twitter:description" content="Acceso central a todas las páginas internas y salidas externas de Corrosion Labs.">
-  <meta name="twitter:image" content="https://corrosionlabs.github.io/img/site/backgrounds/005.jpg">
+  <meta name="twitter:image" content="https://corrosionlabs.github.io/img/branding/corrosion_labs_logo.png">
 
   <link rel="stylesheet" href="../css/style.css">
   <script
@@ -39,166 +39,82 @@
     <nav class="site-nav" aria-label="Índice principal">
     </nav>
 
-    <header class="identity-minimal">
-      <h1 class="legal-title">HUB</h1>
-      <p class="tagline">Acceso central desde QR</p>
+    <header class="identity-minimal hub-header">
+      <div class="hub-header-copy">
+        <h1 class="legal-title">HUB</h1>
+        <p class="tagline">Directorio general de Corrosion Labs</p>
+      </div>
+      <img class="hub-qr" src="../img/branding/hub-qr.webp" alt="Código QR del directorio HUB" width="100" height="100" decoding="async">
     </header>
 
-    <main>
-      <p class="hub-intro">
-        Esta página concentra el acceso a todo el ecosistema de CORROSION LABS:
-        páginas internas, archivos secundarios y salidas externas. Está pensada
-        como punto de entrada directo desde un código QR.
-      </p>
+    <main class="hub-directory">
+      <section class="hub-section" aria-labelledby="hub-projects-title">
+        <h2 id="hub-projects-title" class="hub-section-title">01 / PROYECTOS</h2>
+        <ul class="hub-index-list">
+          <li>
+            <a href="../erosion/">Erosion Records</a>
+            <ul>
+              <li><a href="../erosion/artistas/sacro-servo.html">Sacro Servo</a></li>
+              <li><a href="../erosion/artistas/zero-sala.html">Zero Sala</a></li>
+              <li><a href="../erosion/artistas/corpus-submissum.html">Corpus Submissum</a></li>
+            </ul>
+          </li>
+          <li><a href="collections.html">Colecciones</a></li>
+          <li><a href="../tools/">Herramientas</a></li>
+          <li><a href="../strategies/">Corrosion Strategies</a></li>
+          <li><a href="../idea-collider/">Colisionador de Ideas</a></li>
+        </ul>
+      </section>
 
-      <div class="hub-layout">
-        <section class="hub-panel">
-          <h2>DENTRO DE LA WEB</h2>
-          <p>
-            Acceso inmediato a los apartados principales y a las zonas internas de archivo.
-          </p>
+      <section class="hub-section" aria-labelledby="hub-archives-title">
+        <h2 id="hub-archives-title" class="hub-section-title">02 / ARCHIVOS</h2>
+        <ul class="hub-index-list">
+          <li><a href="../erosion/internal/almacen.html">Zona de retención (Sacro Servo)</a></li>
+          <li><a href="../erosion/internal/almacen_zero.html">Zona de resonancia (Zero Sala)</a></li>
+          <li><a href="../erosion/internal/almacen_corpus.html">Zona de sumisión (Corpus Submissum)</a></li>
+        </ul>
+      </section>
 
-          <div class="hub-group">
-            <p class="hub-subtitle">Páginas principales</p>
-            <nav class="hub-links" aria-label="Páginas principales">
-              <a href="../corrosion-labs.html">
-                <span>Inicio</span>
-                <span class="hub-link-note">Portada general</span>
-              </a>
-              <a href="sacro_servo.html">
-                <span>Sacro Servo</span>
-                <span class="hub-link-note">Proyecto sonoro experimental</span>
-              </a>
-              <a href="zero_sala.html">
-                <span>Zero Sala</span>
-                <span class="hub-link-note">Espacio sonoro de permanencia</span>
-              </a>
-              <a href="corpus_submissum.html">
-                <span>Corpus Submissum</span>
-                <span class="hub-link-note">Extensión instrumental</span>
-              </a>
-              <a href="condiciones.html">
-                <span>Condiciones</span>
-                <span class="hub-link-note">Marco legal y operativo</span>
-              </a>
-              <a href="contacto.html">
-                <span>Contacto</span>
-                <span class="hub-link-note">Canal externo con Web3Forms</span>
-              </a>
-            </nav>
+      <section class="hub-section" aria-labelledby="hub-platforms-title">
+        <h2 id="hub-platforms-title" class="hub-section-title">03 / PLATAFORMAS EXTERNAS</h2>
+        <div class="hub-platform-directory">
+          <div class="hub-platform-group">
+            <h3>Sacro Servo</h3>
+            <ul class="hub-index-list">
+              <li><a href="https://soundcloud.com/sacro-servo" target="_blank" rel="noopener noreferrer">SoundCloud <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://archive.org/search?query=creator%3A%22Corrosion+Labs%22" target="_blank" rel="noopener noreferrer">Archive.org <span aria-hidden="true">↗</span></a></li>
+            </ul>
           </div>
-
-          <div class="hub-group">
-            <p class="hub-subtitle">Archivos internos</p>
-            <nav class="hub-links" aria-label="Archivos internos">
-              <a href="internal/almacen.html">
-                <span>Almacén</span>
-                <span class="hub-link-note">Zona de retención de Sacro Servo</span>
-              </a>
-              <a href="internal/almacen_zero.html">
-                <span>Almacén Zero</span>
-                <span class="hub-link-note">Zona de resonancia de Zero Sala</span>
-              </a>
-              <a href="internal/almacen_corpus.html">
-                <span>Almacén Corpus</span>
-                <span class="hub-link-note">Archivo interno de Corpus Submissum</span>
-              </a>
-              <a href="collections.html">
-                <span>Colecciones</span>
-                <span class="hub-link-note">Página de colecciones cargada desde JSON</span>
-              </a>
-              <a href="../strategies/">
-                <span>Corrosion Strategies</span>
-                <span class="hub-link-note">Estrategias bilingües en rotación aleatoria</span>
-              </a>
-              <a href="../idea-collider/">
-                <span>Idea Collider</span>
-                <span class="hub-link-note">Colisiones aleatorias bilingües entre conceptos</span>
-              </a>
-              <a href="../tools/">
-                <span>TOOLS</span>
-                <span class="hub-link-note">Catálogo de aplicaciones desarrolladas por Corrosion Labs</span>
-              </a>
-            </nav>
+          <div class="hub-platform-group">
+            <h3>Zero Sala</h3>
+            <ul class="hub-index-list">
+              <li><a href="https://archive.org/details/zero-sala.-ingravedad_202603" target="_blank" rel="noopener noreferrer">Archive.org <span aria-hidden="true">↗</span></a></li>
+            </ul>
           </div>
-        </section>
-
-        <aside class="hub-panel">
-          <h2>FUERA DE LA WEB</h2>
-          <p>
-            Salidas oficiales y plataformas externas agrupadas por proyecto.
-          </p>
-
-          <div class="hub-platforms">
-            <div>
-              <h3>Sacro Servo</h3>
-              <ul class="platforms-list">
-                <li>
-                  <a href="https://youtube.com/@corrosionlabs?si=sctskkTcgdJed9Yc" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">YT</span>
-                    <span>YouTube</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://soundcloud.com/sacro-servo" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">SC</span>
-                    <span>SoundCloud</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://archive.org/search?query=creator%3A%22Corrosion+Labs%22" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">AR</span>
-                    <span>Archive.org</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3>Zero Sala</h3>
-              <ul class="platforms-list">
-                <li>
-                  <a href="https://youtube.com/@corrosionlabs?si=sctskkTcgdJed9Yc" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">YT</span>
-                    <span>YouTube</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://archive.org/details/zero-sala.-ingravedad_202603" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">AR</span>
-                    <span>Archive.org</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3>Corpus Submissum</h3>
-              <ul class="platforms-list">
-                <li>
-                  <a href="https://youtube.com/@corrosionlabs?si=sctskkTcgdJed9Yc" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">YT</span>
-                    <span>YouTube</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://archive.org/details/libreto_202604" target="_blank" rel="noopener noreferrer">
-                    <span class="platform-mark">AR</span>
-                    <span>Archive.org</span>
-                    <span class="external-mark" aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+          <div class="hub-platform-group">
+            <h3>Corpus Submissum</h3>
+            <ul class="hub-index-list">
+              <li><a href="https://archive.org/details/libreto_202604" target="_blank" rel="noopener noreferrer">Archive.org <span aria-hidden="true">↗</span></a></li>
+            </ul>
           </div>
-        </aside>
-      </div>
+          <div class="hub-platform-group">
+            <h3>Canal común de Corrosion Labs</h3>
+            <ul class="hub-index-list">
+              <li><a href="https://youtube.com/@corrosionlabs?si=sctskkTcgdJed9Yc" target="_blank" rel="noopener noreferrer">YouTube <span aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="hub-section" aria-labelledby="hub-info-title">
+        <h2 id="hub-info-title" class="hub-section-title">04 / INFORMACIÓN</h2>
+        <ul class="hub-index-list">
+          <li><a href="../corrosion-labs.html">Inicio</a></li>
+          <li><a href="condiciones.html">Condiciones</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </section>
+
     </main>
 
     <footer class="footer">

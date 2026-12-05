@@ -5,11 +5,15 @@ window.resolveCorrosionAssetPath = function resolveCorrosionAssetPath(path) {
 
   const currentPath = window.location.pathname || "";
 
-  if (currentPath.includes("/pages/internal/")) {
+  if (currentPath.includes("/erosion/artistas/")) {
     return `../../${path}`;
   }
 
-  if (currentPath.includes("/pages/") || currentPath.includes("/products/")) {
+  if (currentPath.includes("/pages/internal/") || currentPath.includes("/erosion/internal/")) {
+    return `../../${path}`;
+  }
+
+  if (currentPath.includes("/pages/") || currentPath.includes("/products/") || currentPath.includes("/artistas/")) {
     return `../${path}`;
   }
 
@@ -23,8 +27,8 @@ window.CorrosionReleases = {
       label: "Álbum 01",
       year: "2026",
       status: "Registro cerrado",
-      cover: "img/projects/sacro/releases/ejecuta/img_01_300x300.jpg",
-      thumbnail: "img/projects/sacro/releases/ejecuta/img_01_300x300.jpg",
+      cover: "erosion/img/ejecuta.jpg",
+      thumbnail: "erosion/img/ejecuta.jpg",
       coverAlt: "Ejecuta - portada",
       featuredTitle: "Album Ejecuta",
       featuredText: "Primer artefacto publicado dentro del sistema operativo Sacro Servo.",
@@ -45,8 +49,8 @@ window.CorrosionReleases = {
       label: "Álbum 01",
       year: "2026",
       status: "Reverberación consecuente",
-      cover: "img/projects/zero/releases/ingravidad/coverZero_01.jpg",
-      thumbnail: "img/projects/zero/releases/ingravidad/coverZero_01.jpg",
+      cover: "erosion/img/ingravidad.jpg",
+      thumbnail: "erosion/img/ingravidad.jpg",
       coverAlt: "ingravidad - portada",
       featuredTitle: "Album ingravedad",
       featuredText: "Los pasillos de hormigón no son un lugar, sino una condición. Figuras protegidas avanzan mientras algo empieza a fallar: la gravedad, el cuerpo, la percepción. No hay un punto exacto donde comienza la mutación.\n\nLa imagen no explica. Sugiere.\nEl sonido no acompaña. Permanece.",
@@ -67,8 +71,8 @@ window.CorrosionReleases = {
       label: "Álbum 01",
       year: "2026",
       status: "Registro activo",
-      cover: "img/projects/corpus/releases/respiracion-forzada/corpus_respiracion_forzada_cover.jpg",
-      thumbnail: "img/projects/corpus/releases/respiracion-forzada/corpus_respiracion_forzada_thumb.jpg",
+      cover: "erosion/img/respiracion-forzada.jpg",
+      thumbnail: "erosion/img/respiracion-forzada-thumb.jpg",
       coverAlt: "Respiración Forzada - portada",
       featuredTitle: "Album Respiración Forzada",
       featuredText: "Corpus Submissum (de Sacro Servo) nace como una extensión interna de Sacro Servo: un subproyecto centrado en lo instrumental donde la voz se elimina como vehículo de significado, pero no como presencia.",

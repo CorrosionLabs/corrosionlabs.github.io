@@ -1,16 +1,14 @@
 (() => {
   const links = [
     ["Inicio", "corrosion-labs.html"],
-    ["Sacro Servo", "pages/sacro_servo.html"],
-    ["Zero Sala", "pages/zero_sala.html"],
-    ["Corpus Submissum", "pages/corpus_submissum.html"],
-    ["Condiciones", "pages/condiciones.html"],
-    ["Contacto", "pages/contacto.html"],
+    ["Erosion Records", "erosion/"],
     ["Colecciones", "pages/collections.html"],
+    ["Herramientas", "tools/"],
     ["Corrosion Strategies", "strategies/"],
     ["Idea Collider", "idea-collider/"],
-    ["TOOLS", "tools/"],
-    ["Hub", "pages/hub.html"]
+    ["Condiciones", "pages/condiciones.html"],
+    ["Hub", "pages/hub.html"],
+    ["Contacto", "pages/contacto.html"]
   ];
 
   const script = document.currentScript;
@@ -43,11 +41,19 @@
 
   function buildSiteNavigation(panelId) {
     const navigation = document.createElement("nav");
+    const brand = document.createElement("img");
     const toggle = document.createElement("button");
     const panel = document.createElement("div");
 
     navigation.className = "site-nav";
     navigation.setAttribute("aria-label", "Índice principal");
+
+    brand.className = "site-nav-brand";
+    brand.src = new URL("../img/branding/corrosion-c-animated.webp", script.src).href;
+    brand.alt = "Corrosion Labs";
+    brand.width = 40;
+    brand.height = 40;
+    brand.decoding = "async";
 
     toggle.className = "site-nav-toggle";
     toggle.type = "button";
@@ -62,7 +68,7 @@
     panel.setAttribute("inert", "");
     appendLinks(panel);
 
-    navigation.append(toggle, panel);
+    navigation.append(brand, toggle, panel);
 
     function setOpen(open) {
       navigation.classList.toggle("is-open", open);

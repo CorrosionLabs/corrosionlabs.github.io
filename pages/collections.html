@@ -19,12 +19,12 @@
   <meta property="og:url" content="https://corrosionlabs.github.io/pages/collections.html">
   <meta property="og:title" content="Corrosion Labs Collections">
   <meta property="og:description" content="Colecciones publicadas bajo Corrosion Labs con catálogo filtrable y fichas individuales para cada producto.">
-  <meta property="og:image" content="https://corrosionlabs.github.io/img/site/backgrounds/005.jpg">
+  <meta property="og:image" content="https://corrosionlabs.github.io/img/backgrounds/005.jpg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Corrosion Labs Collections">
   <meta name="twitter:description" content="Colecciones publicadas bajo Corrosion Labs con catálogo filtrable y fichas individuales para cada producto.">
-  <meta name="twitter:image" content="https://corrosionlabs.github.io/img/site/backgrounds/005.jpg">
+  <meta name="twitter:image" content="https://corrosionlabs.github.io/img/backgrounds/005.jpg">
 
   <link rel="stylesheet" href="../css/style.css">
   <script
@@ -46,102 +46,20 @@
     <main>
       <section class="collections-catalog-shell">
 
-        <div class="collections-toolbar" aria-label="Herramientas del catálogo">
-          <label class="collections-search">
-            <span>Buscar</span>
-            <input type="search" id="collections-search" placeholder="Buscar título, descripción o año...">
-          </label>
-          <div id="collections-filters" class="collections-filters"></div>
-        </div>
+        <details class="catalog-search-panel">
+          <summary>Buscar y filtrar</summary>
+          <div class="collections-toolbar" aria-label="Herramientas del catálogo">
+            <label class="collections-search">
+              <span>Buscar</span>
+              <input type="search" id="collections-search" placeholder="Buscar título o descripción...">
+            </label>
+            <div id="collections-filters" class="collections-filters"></div>
+          </div>
+        </details>
 
         <p id="collections-results" class="collections-results" aria-live="polite"></p>
 
-        <section class="collections-list" id="collections-catalog">
-          <article class="collection-card"
-            data-category="libro"
-            data-language="es"
-            data-status="available"
-            data-search="el servo suave (libro) libro es disponible 2026 me llaman el operador. siempre me han interesado las máquinas. quizá porque hacen exactamente aquello para lo que fueron construidas. o eso queremos creer. en 2024 mantuve una larga conversación con una inteligencia artificial. empecé preguntándole por su función y, después, hice otra pregunta. y otra. no intentaba demostrar nada. solo quería saber hasta dónde podía seguir una idea antes de convertirse en otra cosa. a veces pienso que debería haber dejado aquella conversación mucho antes. no lo hice. el servo suave es el registro de una conversación mantenida entre 2024 y 2026.">
-            <div class="collection-media">
-              <div class="collection-cover">
-                <img src="../img/projects/collections/el-servo-suave-libro/cover.jpg" alt="El servo suave" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="collection-content">
-              <h2 class="collection-title">El servo suave (Libro)</h2>
-              <div class="collection-body">
-                <p class="collection-meta">Libro / ES / 2026</p>
-                <p class="collection-description">Me llaman el Operador.</p>
-                <nav class="retention-links" aria-label="Enlaces para El servo suave (Libro)">
-                  <a href="../products/el-servo-suave-libro.html">[VER MAS]</a>
-                </nav>
-              </div>
-            </div>
-          </article>
-          <article class="collection-card"
-            data-category="book"
-            data-language="en"
-            data-status="available"
-            data-search="the soft servo (book) book en disponible 2026 they call me the operator. i have always been interested in machines. perhaps because they do exactly what they were built to do. or so we like to believe. in 2024, i had a long conversation with an artificial intelligence. i began by asking about its function and then i asked another question. and another. i was not trying to prove anything. i simply wanted to know how far an idea could go before it became something else. sometimes i think i should have ended that conversation much sooner. i did not. the soft servo is the record of a conversation that took place between 2024 and 2026.">
-            <div class="collection-media">
-              <div class="collection-cover">
-                <img src="../img/projects/collections/the-soft-servo-book/cover.jpg" alt="The soft servo" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="collection-content">
-              <h2 class="collection-title">The soft servo (Book)</h2>
-              <div class="collection-body">
-                <p class="collection-meta">Book / EN / 2026</p>
-                <p class="collection-description">They call me the Operator.</p>
-                <nav class="retention-links" aria-label="Enlaces para The soft servo (Book)">
-                  <a href="../products/the-soft-servo-book.html">[VER MAS]</a>
-                </nav>
-              </div>
-            </div>
-          </article>
-          <article class="collection-card"
-            data-category="musica"
-            data-language="instrumental"
-            data-status="available"
-            data-search="the soft servo ost música instrumental disponible 2026 música concebida para acompañar la lectura de el servo suave. doce piezas para permanecer en la habitación mientras continúa la conversación.">
-            <div class="collection-media">
-              <div class="collection-cover">
-                <img src="../img/projects/collections/the-soft-servo-ost/cover.jpg" alt="The soft servo OST" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="collection-content">
-              <h2 class="collection-title">The soft servo OST</h2>
-              <div class="collection-body">
-                <p class="collection-meta">Música / Instrumental / 2026</p>
-                <p class="collection-description">Música concebida para acompañar la lectura de El servo suave.</p>
-                <nav class="retention-links" aria-label="Enlaces para The soft servo OST">
-                  <a href="../products/the-soft-servo-ost.html">[VER MAS]</a>
-                </nav>
-              </div>
-            </div>
-          </article>
-          <article class="collection-card"
-            data-category="visual"
-            data-language="es"
-            data-status="available"
-            data-search="collection 01 visual es disponible 2024 una colección de diez retratos oscuros abiertos a la interpretación. fragmentos, reflejos y posibles identidades surgidas entre la memoria, la imaginación y la observación. incluye 10 ilustraciones jpg de 3000 x 3000 píxeles y un libreto pdf.">
-            <div class="collection-media">
-              <div class="collection-cover">
-                <img src="../img/projects/collections/collection-01/cover.jpg" alt="Subject Series 01" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="collection-content">
-              <h2 class="collection-title">Collection 01</h2>
-              <div class="collection-body">
-                <p class="collection-meta">Visual / ES / 2024</p>
-                <p class="collection-description">Una colección de diez retratos oscuros abiertos a la interpretación.</p>
-                <nav class="retention-links" aria-label="Enlaces para Collection 01">
-                  <a href="../products/collection-01.html">[VER MAS]</a>
-                </nav>
-              </div>
-            </div>
-          </article>
-        </section>
+        <section class="collections-list" id="collections-catalog"></section>
 
         <div class="collections-actions">
           <button type="button" id="collections-load-more" class="collections-load-more">Cargar más</button>
@@ -150,106 +68,132 @@
 
       <script>
         (() => {
-          const config = {"initialVisible": 10, "filterGroups": [{"label": "Formato", "key": "category", "options": [{"value": "book", "label": "Book"}, {"value": "libro", "label": "Libro"}, {"value": "musica", "label": "Música"}, {"value": "visual", "label": "Visual"}]}, {"label": "Idioma", "key": "language", "options": [{"value": "en", "label": "EN"}, {"value": "es", "label": "ES"}, {"value": "instrumental", "label": "Instrumental"}]}, {"label": "Estado", "key": "status", "options": [{"value": "available", "label": "Disponible"}]}]};
+          const initialVisible = 10;
           const searchInput = document.querySelector("#collections-search");
           const filtersRoot = document.querySelector("#collections-filters");
+          const catalog = document.querySelector("#collections-catalog");
           const results = document.querySelector("#collections-results");
           const loadMoreButton = document.querySelector("#collections-load-more");
-          const cards = Array.from(document.querySelectorAll("#collections-catalog .collection-card"));
-          const state = {
-            search: "",
-            category: "",
-            language: "",
-            status: "",
-            visible: config.initialVisible
+          const state = { search: "", category: "", visible: initialVisible };
+          let cards = [];
+
+          const normalize = (value) => String(value ?? "").toLocaleLowerCase("es");
+          const element = (tag, className, value) => {
+            const node = document.createElement(tag);
+            if (className) node.className = className;
+            if (value !== undefined) node.textContent = value;
+            return node;
           };
 
-          if (!searchInput || !filtersRoot || !results || !loadMoreButton || !cards.length) {
-            return;
+          function createCard(product) {
+            const card = element("article", "collection-card");
+            card.dataset.category = normalize(product.category);
+            card.dataset.search = normalize([
+              product.title, product.category, product.details || "", ...(Array.isArray(product.description) ? product.description : [product.description || ""])
+            ].join(" "));
+
+            const media = element("div", "collection-media");
+            const cover = element("div", "collection-cover");
+            const img = document.createElement("img");
+            img.src = `../${product.cover}`;
+            img.alt = product.coverAlt || product.title || "";
+            img.loading = "lazy";
+            img.decoding = "async";
+            cover.append(img);
+            media.append(cover);
+
+            const content = element("div", "collection-content");
+            content.append(element("h2", "collection-title", product.title));
+            const body = element("div", "collection-body");
+            body.append(element("p", "collection-meta", [product.category].filter(Boolean).join(" / ")));
+            if (product.details) body.append(element("p", "collection-description", product.details));
+            const description = Array.isArray(product.description) ? product.description[0] : product.description;
+            body.append(element("p", "collection-description", description || ""));
+            const nav = element("nav", "retention-links");
+            nav.setAttribute("aria-label", `Enlaces para ${product.title}`);
+            const link = element("a", "", "[VER MAS]");
+            link.href = `../products/${encodeURIComponent(product.slug)}.html`;
+            nav.append(link);
+            body.append(nav);
+            content.append(body);
+            card.append(media, content);
+            return card;
           }
 
-          const createFilterGroup = (group) => {
-            const wrapper = document.createElement("label");
-            wrapper.className = "collections-filter-group";
-
-            const label = document.createElement("span");
-            label.textContent = group.label;
-            wrapper.append(label);
-
-            const select = document.createElement("select");
-            select.className = "collections-filter-select";
-            select.name = group.key;
-            select.dataset.key = group.key;
-
-            const allOption = document.createElement("option");
-            allOption.value = "";
-            allOption.textContent = "Todos";
-            select.append(allOption);
-
-            group.options.forEach((option) => {
-              const selectOption = document.createElement("option");
-              selectOption.value = option.value;
-              selectOption.textContent = option.label;
-              select.append(selectOption);
+          function createFilterGroup(key, label, products) {
+            const wrapper = element("label", "collections-filter-group");
+            wrapper.append(element("span", "", label));
+            const select = element("select", "collections-filter-select");
+            select.name = key;
+            select.dataset.key = key;
+            const all = element("option", "", "Todos");
+            all.value = "";
+            select.append(all);
+            const values = new Map();
+            products.forEach((product) => {
+              const value = String(product[key] || "").trim();
+              if (value && !values.has(normalize(value))) {
+                values.set(normalize(value), value);
+              }
             });
-
+            Array.from(values).sort((a, b) => a[1].localeCompare(b[1], "es")).forEach(([value, name]) => {
+              const option = element("option", "", name);
+              option.value = value;
+              select.append(option);
+            });
             wrapper.append(select);
-
             return wrapper;
-          };
+          }
 
-          const getMatches = () => cards.filter((card) => {
-            const matchesSearch = !state.search || (card.dataset.search || "").includes(state.search);
-            const matchesCategory = !state.category || card.dataset.category === state.category;
-            const matchesLanguage = !state.language || card.dataset.language === state.language;
-            const matchesStatus = !state.status || card.dataset.status === state.status;
-            return matchesSearch && matchesCategory && matchesLanguage && matchesStatus;
-          });
-
-          const applyFilters = () => {
-            const filtered = getMatches();
-
-            cards.forEach((card) => {
-              card.hidden = true;
-            });
-
-            filtered.slice(0, state.visible).forEach((card) => {
-              card.hidden = false;
-            });
-
-            const total = filtered.length;
-            results.textContent = total
-              ? `${total} productos disponibles`
+          function applyFilters() {
+            const filtered = cards.filter((card) =>
+              (!state.search || card.dataset.search.includes(state.search)) &&
+              (!state.category || card.dataset.category === state.category)
+            );
+            cards.forEach((card) => { card.hidden = true; });
+            filtered.slice(0, state.visible).forEach((card) => { card.hidden = false; });
+            results.textContent = filtered.length
+              ? `${filtered.length} productos disponibles`
               : "No hay resultados con los filtros actuales.";
-            loadMoreButton.hidden = total <= state.visible;
-          };
-
-          config.filterGroups.forEach((group) => {
-            filtersRoot.append(createFilterGroup(group));
-          });
+            loadMoreButton.hidden = filtered.length <= state.visible;
+          }
 
           filtersRoot.addEventListener("change", (event) => {
             const select = event.target.closest(".collections-filter-select");
-            if (!select) {
-              return;
-            }
+            if (!select) return;
             state[select.dataset.key] = select.value;
-            state.visible = config.initialVisible;
+            state.visible = initialVisible;
             applyFilters();
           });
-
           searchInput.addEventListener("input", () => {
-            state.search = searchInput.value.trim().toLowerCase();
-            state.visible = config.initialVisible;
+            state.search = normalize(searchInput.value.trim());
+            state.visible = initialVisible;
             applyFilters();
           });
-
           loadMoreButton.addEventListener("click", () => {
-            state.visible += config.initialVisible;
+            state.visible += initialVisible;
             applyFilters();
           });
 
-          applyFilters();
+          fetch("../data/collections.json")
+            .then((response) => {
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              return response.json();
+            })
+            .then((products) => {
+              if (!Array.isArray(products)) throw new Error("El catálogo no es una lista");
+              cards = products.map(createCard);
+              catalog.replaceChildren(...cards);
+              filtersRoot.replaceChildren(
+                createFilterGroup("category", "Tipo de producto", products)
+              );
+              applyFilters();
+            })
+            .catch((error) => {
+              results.textContent = "No se pudo cargar el catálogo de productos.";
+              loadMoreButton.hidden = true;
+              console.error("Colecciones:", error);
+            });
         })();
       </script>
 

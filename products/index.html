@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es" translate="yes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Producto | Corrosion Labs</title>
+  <meta name="description" content="Ficha de producto de Corrosion Labs">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://corrosionlabs.github.io/products/index.html">
+
+
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script
+    data-goatcounter="https://corrosionlabs.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js">
+  </script>
+</head>
+
+<body class="collections collection-product" translate="yes">
+  <div class="container">
+    <nav class="site-nav" aria-label="Indice principal">
+    </nav>
+
+    <header class="identity-minimal">
+      <h1 class="legal-title">PRODUCTO</h1>
+      <p class="tagline">Ficha de producto</p>
+    </header>
+    <main class="collection-product-page">
+      <p class="collections-intro" id="product-intro"></p>
+
+      <article class="collection-product-card" id="product-card" hidden>
+        <div class="collection-product-layout">
+          <div class="collection-product-media">
+            <p class="collection-label">Portada</p>
+            <div class="collection-cover"><img id="product-cover" loading="eager" decoding="async" alt=""></div>
+          </div>
+          <div class="collection-product-content">
+            <h2 class="collection-title" id="product-title"></h2>
+            <div class="collection-product-section">
+              <p class="collection-label">Descripción</p>
+              <div id="product-description"></div>
+            </div>
+            <div class="collection-product-section" id="product-gallery-section" hidden>
+              <p class="collection-label">Galería</p>
+              <div class="collection-gallery collection-gallery-product" id="product-gallery"></div>
+            </div>
+            <div class="collection-product-section" id="product-extra-section" hidden>
+              <p class="collection-label">Extra</p>
+              <p class="collection-description collection-extra-text" id="product-extra-text"></p>
+              <p class="collection-extra-link"><a id="product-extra-link" target="_blank" rel="noopener noreferrer"></a></p>
+            </div>
+            <nav class="retention-links" id="product-actions">
+              <a id="product-buy" target="_blank" rel="noopener noreferrer">[COMPRA]</a>
+              <a href="../pages/collections.html">[VOLVER]</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+      <script>
+        (() => {
+          const param = new URLSearchParams(location.search).get("producto");
+          const intro = document.querySelector("#product-intro");
+          const card = document.querySelector("#product-card");
+          const el = (selector) => document.querySelector(selector);
+          const safeUrl = (value) => {
+            try {
+              const url = new URL(value, location.href);
+              return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+            } catch { return ""; }
+          };
+          if (!param) {
+            intro.textContent = "No se ha indicado ningún producto.";
+            return;
+          }
+          fetch("../data/collections.json")
+            .then((response) => {
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              return response.json();
+            })
+            .then((products) => {
+              if (!Array.isArray(products)) throw new Error("Catálogo inválido");
+              const product = products.find((item) => item.slug === param);
+              if (!product) {
+                intro.textContent = "Producto no encontrado.";
+                return;
+              }
+              document.title = `${product.title} | Corrosion Labs`;
+              el(".legal-title").textContent = String(product.title).toLocaleUpperCase("es");
+              intro.textContent = `Información completa, galería y acceso directo para ${product.title}.`;
+              el("#product-title").textContent = product.title;
+              const cover = el("#product-cover");
+              cover.src = `../${product.cover}`;
+              cover.alt = product.coverAlt || product.title;
+              const description = el("#product-description");
+              const paragraphs = Array.isArray(product.description) ? product.description : [product.description || ""];
+              paragraphs.forEach((value) => {
+                const p = document.createElement("p");
+                p.className = "collection-description";
+                p.textContent = value;
+                description.append(p);
+              });
+              const gallery = Array.isArray(product.gallery) ? product.gallery : [];
+              if (gallery.length) {
+                const galleryEl = el("#product-gallery");
+                gallery.forEach((item) => {
+                  if (!item || !item.src) return;
+                  const img = document.createElement("img");
+                  img.src = `../${item.src}`;
+                  img.alt = item.alt || product.title;
+                  img.loading = "lazy";
+                  img.decoding = "async";
+                  galleryEl.append(img);
+                });
+                el("#product-gallery-section").hidden = !galleryEl.children.length;
+              }
+              const extra = safeUrl(product.extraUrl);
+              if (extra) {
+                el("#product-extra-text").textContent = product.extraText || "";
+                const a = el("#product-extra-link");
+                a.href = extra;
+                a.textContent = product.extraUrl;
+                el("#product-extra-section").hidden = false;
+              }
+              const buy = safeUrl(product.buyUrl);
+              if (buy) el("#product-buy").href = buy;
+              else el("#product-buy").remove();
+              el("#product-actions").setAttribute("aria-label", `Acciones para ${product.title}`);
+              const meta = document.querySelector('meta[name="description"]');
+              if (meta) meta.content = paragraphs[0] || product.title;
+              card.hidden = false;
+            })
+            .catch((error) => {
+              intro.textContent = "No se pudo cargar la información del producto.";
+              console.error("Producto:", error);
+            });
+        })();
+      </script>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-actions">
+        <a href="../corrosion-pass.pdf" download>CORROSION PASS &middot; DESCARGAR PASE</a>
+      </p>
+    </footer>
+
+  </div>
+  <script src="../js/footer-nav.js"></script>
+</body>
+</html>

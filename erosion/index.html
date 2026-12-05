@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es" translate="yes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>EROSION RECORDS</title>
+  <meta name="description" content="Sello discogr&aacute;fico de Corrosion Labs con cat&aacute;logo filtrable de lanzamientos.">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="canonical" href="https://corrosionlabs.github.io/erosion/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://corrosionlabs.github.io/erosion/">
+  <meta property="og:title" content="EROSION RECORDS">
+  <meta property="og:description" content="Sello discogr&aacute;fico de Corrosion Labs con cat&aacute;logo filtrable de lanzamientos.">
+  <meta property="og:image" content="https://corrosionlabs.github.io/img/backgrounds/005.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EROSION RECORDS">
+  <meta name="twitter:description" content="Sello discogr&aacute;fico de Corrosion Labs con cat&aacute;logo filtrable de lanzamientos.">
+  <meta name="twitter:image" content="https://corrosionlabs.github.io/img/backgrounds/005.jpg">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script
+    data-goatcounter="https://corrosionlabs.goatcounter.com/count"
+    async
+    src="https://gc.zgo.at/count.js">
+  </script>
+  <style>
+    .collections-list .collection-card { position: relative; grid-template-columns: 240px minmax(0, 1fr); gap: 2.5rem; padding: 2.25rem; overflow: hidden; }
+    .release-artist-watermark { position: absolute; right: 1.25rem; bottom: 1rem; z-index: 0; width: min(42%, 300px); max-height: 82%; object-fit: contain; opacity: 0.12; pointer-events: none; }
+    .collections-list .collection-media, .collections-list .collection-content { position: relative; z-index: 1; }
+    .collections-list .collection-cover img { max-height: 220px; }
+    .collections-list .collection-content { gap: 1rem; }
+    .collections-list .collection-body { gap: 0.75rem; }
+    .release-artist-info { display: flex; align-items: center; gap: 0.65rem; }
+    .release-artist-name { font-family: var(--font-heading); font-size: 1.3rem; }
+    .collections-list .retention-links { gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; }
+    @media (max-width: 520px) {
+      .collections-list .collection-card { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; }
+      .release-artist-watermark { right: 0.75rem; bottom: 0.75rem; width: 58%; }
+    }
+  </style>
+</head>
+
+<body class="collections" translate="yes">
+  <div class="container">
+    <nav class="site-nav" aria-label="&Iacute;ndice principal">
+    </nav>
+
+    <header class="identity-minimal">
+      <h1 class="legal-title">EROSION RECORDS</h1>
+      <p class="tagline">Contaminaci&oacute;n sonora</p>
+    </header>
+
+    <main>
+      <section class="collections-catalog-shell">
+        <details class="catalog-search-panel">
+          <summary>Buscar y filtrar</summary>
+          <div class="collections-toolbar" aria-label="Herramientas del cat&aacute;logo">
+            <label class="collections-search">
+              <span>Buscar</span>
+              <input type="search" id="collections-search" placeholder="Buscar t&iacute;tulo, artista, a&ntilde;o...">
+            </label>
+            <div id="collections-filters" class="collections-filters"></div>
+          </div>
+        </details>
+
+        <p id="collections-results" class="collections-results" aria-live="polite"></p>
+
+        <section class="collections-list" id="collections-catalog" aria-label="Lanzamientos de Erosion Records"></section>
+
+        <div class="collections-actions">
+          <button type="button" id="collections-load-more" class="collections-load-more">Cargar m&aacute;s</button>
+        </div>
+      </section>
+
+      <script>
+        (() => {
+          const initialVisible = 10;
+          const catalog = document.querySelector("#collections-catalog");
+          const searchInput = document.querySelector("#collections-search");
+          const filtersRoot = document.querySelector("#collections-filters");
+          const results = document.querySelector("#collections-results");
+          const loadMoreButton = document.querySelector("#collections-load-more");
+          const state = { search: "", artist: "", format: "", genre: "", visible: initialVisible };
+          let releases = [];
+
+          const normalize = (value) => String(value || "").normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+          const asset = (path) => {
+            if (!path) return "";
+            return /^(?:https?:|\/|\.\.?\/)/i.test(path) ? path : `../${path}`;
+          };
+          const appendText = (parent, tag, className, value) => {
+            const element = document.createElement(tag);
+            element.className = className;
+            element.textContent = value || "";
+            parent.append(element);
+            return element;
+          };
+          const makeCard = (release) => {
+            const article = document.createElement("article");
+            article.className = "collection-card";
+            if (release.artistLogo) {
+              const watermark = document.createElement("img");
+              watermark.className = "release-artist-watermark";
+              watermark.src = asset(release.artistLogo);
+              watermark.alt = "";
+              watermark.setAttribute("aria-hidden", "true");
+              watermark.loading = "lazy";
+              watermark.decoding = "async";
+              article.append(watermark);
+            }
+            const media = appendText(article, "div", "collection-media", "");
+            const cover = appendText(media, "div", "collection-cover", "");
+            const img = document.createElement("img");
+            img.src = asset(release.cover);
+            img.alt = `Portada de ${release.title || "disco"}`;
+            img.loading = "lazy";
+            img.decoding = "async";
+            cover.append(img);
+
+            const content = appendText(article, "div", "collection-content", "");
+            appendText(content, "h2", "collection-title", release.title);
+            const body = appendText(content, "div", "collection-body", "");
+            const artistInfo = appendText(body, "div", "release-artist-info", "");
+            const artistText = document.createElement("div");
+            appendText(artistText, "p", "release-artist-name", release.artist);
+            appendText(artistText, "p", "collection-meta", [release.format, release.year].filter(Boolean).join(" / "));
+            artistInfo.append(artistText);
+
+            if (release.details) appendText(body, "p", "collection-details", release.details);
+            const description = Array.isArray(release.description) ? release.description : [release.description];
+            description.filter(Boolean).forEach((paragraph) => appendText(body, "p", "collection-description", paragraph));
+            const nav = document.createElement("nav");
+            nav.className = "retention-links";
+            nav.setAttribute("aria-label", `Enlaces de ${release.title || "lanzamiento"}`);
+            if (release.artistUrl) {
+              const artistLink = document.createElement("a");
+              artistLink.href = asset(release.artistUrl);
+              artistLink.textContent = "[ACCEDER]";
+              nav.append(artistLink);
+            }
+            if (release.listenUrl) {
+              const listenLink = document.createElement("a");
+              listenLink.href = release.listenUrl;
+              listenLink.target = "_blank";
+              listenLink.rel = "noopener noreferrer";
+              listenLink.textContent = "[ESCUCHAR]";
+              nav.append(listenLink);
+            }
+            if (nav.children.length) body.append(nav);
+            return article;
+          };
+
+          const groups = [
+            { key: "artist", label: "Artista" },
+            { key: "format", label: "Formato" },
+            { key: "genre", label: "Género" }
+          ];
+          const makeFilter = ({ key, label }) => {
+            const wrapper = document.createElement("label");
+            wrapper.className = "collections-filter-group";
+            appendText(wrapper, "span", "", label);
+            const select = document.createElement("select");
+            select.className = "collections-filter-select";
+            select.name = key;
+            select.dataset.key = key;
+            const all = document.createElement("option");
+            all.value = "";
+            all.textContent = "Todos";
+            select.append(all);
+            const values = [...new Set(releases.map((release) => String(release[key] || "").trim()).filter(Boolean))]
+              .sort((a, b) => a.localeCompare(b, "es"));
+            values.forEach((value) => {
+              const option = document.createElement("option");
+              option.value = value;
+              option.textContent = value;
+              select.append(option);
+            });
+            wrapper.append(select);
+            return wrapper;
+          };
+          const matches = (release) => {
+            if (groups.some(({ key }) => state[key] && release[key] !== state[key])) return false;
+            const description = Array.isArray(release.description) ? release.description.join(" ") : release.description;
+            const haystack = normalize([release.title, release.artist, release.format, release.genre,
+              release.year, release.details, description].join(" "));
+            return !state.search || haystack.includes(state.search);
+          };
+          const display = () => {
+            const filtered = releases.filter(matches);
+            catalog.replaceChildren(...filtered.slice(0, state.visible).map(makeCard));
+            results.textContent = filtered.length
+              ? `${filtered.length} lanzamientos disponibles`
+              : "No hay lanzamientos con los filtros actuales.";
+            loadMoreButton.hidden = filtered.length <= state.visible;
+          };
+          filtersRoot.addEventListener("change", (event) => {
+            const select = event.target.closest(".collections-filter-select");
+            if (!select) return;
+            state[select.dataset.key] = select.value;
+            state.visible = initialVisible;
+            display();
+          });
+          searchInput.addEventListener("input", () => {
+            state.search = normalize(searchInput.value.trim());
+            state.visible = initialVisible;
+            display();
+          });
+          loadMoreButton.addEventListener("click", () => {
+            state.visible += initialVisible;
+            display();
+          });
+
+          fetch("discos.json")
+            .then((response) => {
+              if (!response.ok) throw new Error(`HTTP ${response.status}`);
+              return response.json();
+            })
+            .then((data) => {
+              if (!Array.isArray(data)) throw new Error("El catálogo debe ser una lista de discos");
+              releases = data;
+              filtersRoot.replaceChildren(...groups.map(makeFilter));
+              display();
+            })
+            .catch((error) => {
+              results.textContent = "No se ha podido cargar el catálogo de discos.";
+              loadMoreButton.hidden = true;
+              console.error("Erosion Records:", error);
+            });
+        })();
+      </script>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-actions">
+        <a href="../corrosion-pass.pdf" download>CORROSION PASS &middot; DESCARGAR PASE</a>
+      </p>
+    </footer>
+  </div>
+  <script src="../js/footer-nav.js"></script>
+</body>
+</html>
